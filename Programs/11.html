@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling</title>
+</head>
+<body>
+
+    <h2>Event Handling Demonstration</h2>
+
+    <button onclick="handleClick()">Click Me</button>
+    <br><br>
+
+    <div id="box"
+         onmouseover="handleMouseOver()"
+         onmouseout="handleMouseOut()"
+         style="width:180px; height:60px; border:1px solid black;">
+        Hover Over This Box
+    </div>
+
+    <br>
+
+    <label>Type Something:</label>
+    <input type="text" id="keyInput" onkeyup="handleKeyUp()">
+    <p id="keyMsg"></p>
+
+    <label>Focus on this Input:</label>
+    <input type="text" onfocus="handleFocus()" onblur="handleBlur()">
+    <p id="focusMsg"></p>
+
+    <script>
+
+        function handleClick() {
+            alert("Button Clicked!");
+        }
+
+        function handleMouseOver() {
+            document.getElementById("box").style.background = "lightgray";
+        }
+
+        function handleMouseOut() {
+            document.getElementById("box").style.background = "white";
+        }
+
+        function handleKeyUp() {
+            let text = document.getElementById("keyInput").value;
+            document.getElementById("keyMsg").textContent = "You typed: " + text;
+        }
+
+        function handleFocus() {
+            document.getElementById("focusMsg").textContent = "Input is focused";
+        }
+
+        function handleBlur() {
+            document.getElementById("focusMsg").textContent = "";
+        }
+
+    </script>
+
+</body>
+</html>

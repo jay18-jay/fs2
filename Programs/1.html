@@ -1,0 +1,219 @@
+//1A
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Registration Form</h2>
+
+    <form>
+
+        <label>Username:</label>
+        <input type="text" required minlength="6">
+
+        <label>Email:</label>
+        <input type="email" required>
+
+        <label>Mobile:</label>
+        <input type="tel" pattern="[0-9]{10}" required>
+
+        <label>Password:</label>
+        <input type="password" required>
+
+        <label>Confirm Password:</label>
+        <input type="password" required>
+
+        <label>Branch:</label>
+        <select required>
+            <option value="">Select Branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+            <option>EE</option>
+        </select>
+
+        <label>Profile Picture:</label>
+        <input type="file" accept="image/*" required>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+
+    </form>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//1B
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        .box {
+            width: 450px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+        }
+
+        span {
+            color: red;
+        }
+
+        #result {
+            background-color: lightblue;
+            margin-top: 20px;
+            padding: 15px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>User Registration</h2>
+
+    <form onsubmit="return validateForm()">
+
+        Username:
+        <input type="text" id="username">
+        <span id="uerror"></span>
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <span id="eerror"></span>
+        <br><br>
+
+        Mobile:
+        <input type="text" id="mobile">
+        <span id="merror"></span>
+        <br><br>
+
+        Password:
+        <input type="password" id="password">
+        <span id="perror"></span>
+        <br><br>
+
+        Confirm Password:
+        <input type="password" id="confirm">
+        <span id="cerror"></span>
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+    function validateForm() {
+
+        let u = document.getElementById("username").value;
+        let e = document.getElementById("email").value;
+        let m = document.getElementById("mobile").value;
+        let p = document.getElementById("password").value;
+        let c = document.getElementById("confirm").value;
+
+        let valid = true;
+
+        document.querySelectorAll("span").forEach(x => x.textContent = "");
+        document.getElementById("result").textContent = "";
+
+        if (u.length < 6) {
+            document.getElementById("uerror").textContent = "Minimum 6 characters";
+            valid = false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
+            document.getElementById("eerror").textContent = "Invalid email";
+            valid = false;
+        }
+
+        if (!/^\d{10}$/.test(m)) {
+            document.getElementById("merror").textContent = "Enter 10 digits";
+            valid = false;
+        }
+
+        if (!/[A-Za-z]/.test(p) || !/[0-9]/.test(p)) {
+            document.getElementById("perror").textContent = "Use letters and numbers";
+            valid = false;
+        }
+
+        if (p !== c) {
+            document.getElementById("cerror").textContent = "Passwords do not match";
+            valid = false;
+        }
+
+        if (valid) {
+            document.getElementById("result").textContent =
+                "Registration Successful\n" +
+                "Username: " + u + "\n" +
+                "Email: " + e + "\n" +
+                "Mobile: " + m;
+        }
+
+        return false;
+    }
+
+</script>
+
+</body>
+</html>

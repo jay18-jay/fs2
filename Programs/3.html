@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling</title>
+</head>
+<body>
+
+    <button id="btn">Click Me</button>
+    <p id="success"></p>
+
+    <input type="text" id="text" placeholder="Enter text">
+    <p id="output"></p>
+
+    <input type="password" id="pass" placeholder="Enter password">
+    <p id="strength"></p>
+
+    <script>
+
+
+
+        // 1. Body click
+        document.body.addEventListener("click", () => {
+            alert("Body clicked");
+        });
+
+
+
+
+
+        // 2. Button click
+        document.getElementById("btn").addEventListener("click", () => {
+            document.getElementById("btn").textContent = "Clicked!";
+            document.getElementById("success").textContent = "Success!";
+        });
+
+
+
+
+
+        // 3. Live text
+        document.getElementById("text").addEventListener("input", (event) => {
+            document.getElementById("output").textContent = event.target.value;
+        });
+
+
+
+
+
+        // 4. Password strength
+        document.getElementById("pass").addEventListener("input", (event) => {
+            let len = event.target.value.length;
+
+            let strength = len < 6 ? "Weak" : len < 10 ? "Medium" : "Strong";
+
+            document.getElementById("strength").textContent = strength;
+        });
+
+
+
+        
+    </script>
+
+</body>
+</html>

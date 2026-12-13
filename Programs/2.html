@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <h2>Dom Manipulation</h2>
+    <div id="myBox">This is a box</div>
+
+    <ul>
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Orange</li>
+    </ul>
+
+    <button>Button 1</button>
+    <button>Button 2</button>
+    <button>Button 3</button>
+
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p class="special">Paragraph 3</p>
+
+    <script>
+
+        // A. Change background color
+        document.getElementById("myBox")
+            .style.backgroundColor = "lightblue";
+        
+
+
+        // B. Change list item color
+        let items = document.getElementsByTagName("li");
+
+        for (let item of items) {
+            item.style.color = "blue";
+        }
+
+
+
+        
+        // C. Change button text on click
+        let buttons = document.getElementsByTagName("button");
+
+        for (let btn of buttons) {
+            btn.addEventListener("click", function() {
+                btn.innerText = "Clicked!";
+            });
+        }
+
+
+
+
+        // D. Increase paragraph font size
+        let paragraphs = document.getElementsByTagName("p");
+
+        for (let para of paragraphs) {
+            para.style.fontSize = "20px";
+        }
+
+
+
+
+
+
+        // E. Change first matching class element
+        document.querySelector(".special")
+            .innerText = "Text changed!";
+
+
+
+    </script>
+</body>
+</html>
